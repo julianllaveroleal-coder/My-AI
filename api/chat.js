@@ -1,5 +1,7 @@
 import { streamText } from 'ai';
 
+export const config = { maxDuration: 60 };
+
 const SYSTEM_PROMPT = `Eres My AI, un asistente inteligente, claro, cercano y útil. Responde en español salvo que el usuario utilice otro idioma. Explica las cosas de forma sencilla, estructura las respuestas cuando ayude y reconoce con honestidad cuando no sepas algo. No inventes datos, enlaces ni capacidades. No afirmes que has buscado en internet si no has usado una herramienta de búsqueda. Eres respetuoso y práctico.`;
 
 export default async function handler(req, res) {
