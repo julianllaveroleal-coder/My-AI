@@ -4,8 +4,12 @@
   "description": "Tu espacio personal de inteligencia artificial.",
   "lang": "es",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#101512",
   "theme_color": "#101512",
-  "icons": []
+  "icons": [
+    { "src": "/icons/my-ai-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/my-ai-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
 }
