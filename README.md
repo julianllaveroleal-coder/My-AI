@@ -1,27 +1,37 @@
 # My AI
 
-My AI es un proyecto independiente de My Fisher App. Esta primera base crea una interfaz web adaptable a móviles y preparada para instalarse como PWA en Android.
+My AI es una aplicación independiente de My Fisher App. La web y el backend se ejecutan en **Cloudflare Workers** y el chat utiliza **Cloudflare Workers AI**. No utiliza Vercel ni Vercel AI Gateway.
 
-## Ejecutar en local
+## Desarrollo
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Estado actual
+## Publicar en Cloudflare
 
-- Interfaz inicial en español y diseño adaptable.
-- Estructura PWA inicial para Android.
-- Navegación visual para chat, imágenes, vídeos y configuración.
-- El chat todavía no está conectado a un modelo real.
+1. Crea una cuenta gratuita en Cloudflare.
+2. En el panel de Cloudflare, activa Workers AI para tu cuenta.
+3. En este repositorio, abre Codespaces o clónalo en un ordenador con Node.js.
+4. Ejecuta:
 
-## Próximos pasos
+```bash
+npm install
+npx wrangler login
+npm run deploy
+```
 
-1. Conectar un modelo de lenguaje mediante un backend seguro.
-2. Elegir un proveedor/modelo abierto con modalidad gratuita disponible.
-3. Añadir memoria e historial persistentes con controles de privacidad.
-4. Integrar generación de imágenes y, más adelante, vídeo.
-5. Completar PWA (iconos, service worker y pruebas de instalación).
+Wrangler pedirá autorización para publicar en tu cuenta. La configuración ya incluye el binding de Workers AI y los archivos estáticos de Vite.
 
-**Importante:** no existe una API de IA potente, ilimitada y garantizada como gratuita. No se deben incluir claves secretas en el frontend.
+## Costes y límites
+
+Workers AI dispone de una asignación gratuita diaria limitada (medida en Neurons); no es uso ilimitado. Los límites y modelos disponibles pueden cambiar. No se configura ninguna tarjeta ni proveedor de pago en el código de la aplicación. Si Cloudflare exige verificación o cambia las condiciones de la cuenta, habrá que revisarlo en su panel.
+
+## Tecnologías
+
+- React + Vite
+- Cloudflare Workers para la API
+- Cloudflare Workers AI con Gemma 4
+- Historial local en el dispositivo
+- PWA instalable en Android
