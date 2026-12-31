@@ -1,20 +1,22 @@
 {
   "name": "my-ai",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "wrangler dev",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "wrangler dev --local",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
     "vite": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "lucide-react": "latest",
-    "ai": "latest"
+    "lucide-react": "latest"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "wrangler": "latest"
+  }
 }
