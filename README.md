@@ -1,37 +1,31 @@
-# My AI
+# My AI para Android
 
-My AI es una aplicación independiente de My Fisher App. La web y el backend se ejecutan en **Cloudflare Workers** y el chat utiliza **Cloudflare Workers AI**. No utiliza Vercel ni Vercel AI Gateway.
+My AI es una aplicación **Android nativa** (Kotlin + Jetpack Compose). No es una web ni una PWA. El proyecto Android está en la carpeta `android/`.
 
-## Desarrollo
+## Crear el APK
+
+El repositorio incluye GitHub Actions para compilar la aplicación automáticamente. Cada cambio en `android/` inicia una compilación. Cuando termine:
+
+1. Abre la pestaña **Actions** del repositorio.
+2. Entra en **Build My AI Android APK**.
+3. Descarga el artefacto **My-AI-Android-APK**.
+4. Extrae el ZIP e instala `app-debug.apk` en tu móvil Android.
+
+También puedes iniciar la compilación manualmente desde Actions con **Run workflow**.
+
+## Conexión de inteligencia artificial
+
+La aplicación Android es nativa y necesita un endpoint de servidor para generar respuestas. En la aplicación, abre ⚙️ Configuración y pega la dirección completa del endpoint compatible con la API de My AI, por ejemplo `https://TU-SERVIDOR/api/chat`.
+
+El backend de Cloudflare Workers AI que está en `worker.js` puede servir ese endpoint. Hay que desplegarlo en una cuenta Cloudflare y activar Workers AI antes de poder usar el chat. La aplicación no contiene claves privadas ni credenciales de proveedor.
+
+## Compilación local
+
+Requisitos: JDK 17 y Gradle 8.11 o compatible.
 
 ```bash
-npm install
-npm run dev
+cd android
+gradle assembleDebug
 ```
 
-## Publicar en Cloudflare
-
-1. Crea una cuenta gratuita en Cloudflare.
-2. En el panel de Cloudflare, activa Workers AI para tu cuenta.
-3. En este repositorio, abre Codespaces o clónalo en un ordenador con Node.js.
-4. Ejecuta:
-
-```bash
-npm install
-npx wrangler login
-npm run deploy
-```
-
-Wrangler pedirá autorización para publicar en tu cuenta. La configuración ya incluye el binding de Workers AI y los archivos estáticos de Vite.
-
-## Costes y límites
-
-Workers AI dispone de una asignación gratuita diaria limitada (medida en Neurons); no es uso ilimitado. Los límites y modelos disponibles pueden cambiar. No se configura ninguna tarjeta ni proveedor de pago en el código de la aplicación. Si Cloudflare exige verificación o cambia las condiciones de la cuenta, habrá que revisarlo en su panel.
-
-## Tecnologías
-
-- React + Vite
-- Cloudflare Workers para la API
-- Cloudflare Workers AI con Gemma 4
-- Historial local en el dispositivo
-- PWA instalable en Android
+APK generado en `android/app/build/outputs/apk/debug/app-debug.apk`.
